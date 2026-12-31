@@ -137,13 +137,21 @@ for mode, bg, mute, stroke, bar, edge, glow in [('dark', '#030D0A', '#86AEA1', '
     mark = Image.open(f'Fern-wallet/docs/branding/wordmark-{mode}.png').convert('RGBA')
     mark = mark.crop(mark.getbbox())  # official lockup, scaled so its icon is 128px like the other card
     mw = round(128 * mark.width / mark.height)
-    lockup = f'<image href="{data_uri(mark.resize((mw*2, 256), Image.LANCZOS))}" x="{(800-mw)/2:.0f}" y="30" width="{mw}" height="128"/>'
+    lockup = f'<image href="{data_uri(mark.resize((mw*2, 256), Image.LANCZOS))}" x="{(800-mw)/2:.0f}" y="22" width="{mw}" height="128"/>'
     leaf = 'M0 0C22-26 22-62 0-88C-22-62-22-26 0 0Z'
     art = ''.join(f'<g transform="translate({x} 262) scale({m} 1)"><g class="o">' + ''.join(
                   f'<path transform="rotate({ang})" d="{leaf}" fill="{stroke}" opacity="{o}"/>' for ang, o in ((-8, .12), (24, .22), (56, .12))) + '</g></g>'
                   for x, m in ((24, 1), (776, -1)))
-    css = '.o{animation:o 5s ease-in-out infinite}@keyframes o{50%{opacity:.5}}'
-    card('fern-wallet.svg', 'Fern Wallet: offline money manager', bg, edge, stroke, glow, mute, lockup, 'Offline money manager', art, css)
+    # balance line: the line and its dot are dashes on one path with one timing, so they stay joined
+    curve = 'M80 224C150 224 170 212 240 214S340 228 410 218S500 202 560 209S660 208 720 196'
+    ln = f'd="{curve}" pathLength="1000" fill="none" stroke="{stroke}" stroke-linecap="round"'
+    art += (f'<path d="{curve}" fill="none" stroke="{bar}" stroke-width="4" stroke-linecap="round"/>'
+            f'<path class="f" {ln} stroke-width="4" stroke-dasharray="1000 1001"/>'
+            f'<path class="k" {ln} stroke-width="18" stroke-dasharray="0.1 1999.9" stroke-dashoffset="-1000"/>')
+    css = ('.o{animation:o 5s ease-in-out infinite}@keyframes o{50%{opacity:.5}}'
+           '.f{animation:f 8s linear infinite}@keyframes f{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}'
+           '.k{animation:k 8s linear infinite}@keyframes k{from{stroke-dashoffset:0}to{stroke-dashoffset:-1000}}')
+    card('fern-wallet.svg', 'Fern Wallet: offline money manager', bg, edge, stroke, glow, mute, lockup, 'Offline money manager', art, css, 180)
 
 # --- toolkit: icon and label centred in each chip ---
 tools = [('android', 'Android'), ('kotlin', 'Kotlin'), ('jetpackcompose', 'Jetpack Compose'),
