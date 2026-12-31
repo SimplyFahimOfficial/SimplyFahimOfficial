@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="profile/header.svg" width="720" alt="Fahim">
+<p><img src="profile/header.svg" width="720" alt="Fahim"></p>
 
 <p><strong>Independent&nbsp;Android&nbsp;developer</strong> · <strong>Chemistry&nbsp;student</strong> · <strong>Open&#8209;source&nbsp;maintainer</strong></p>
 
@@ -36,7 +36,7 @@
 
 <h2>Support</h2>
 
-<img src="profile/support.svg" width="720" alt="">
+<p><img src="profile/support.svg" width="720" alt=""></p>
 
 <p>My apps are free and open source. If one is useful to you, your support helps me keep maintaining these independent projects.</p>
 
