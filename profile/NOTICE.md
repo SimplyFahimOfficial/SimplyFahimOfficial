@@ -4,6 +4,7 @@ SVG files used by the profile README. Text is converted to paths, so no fonts ar
 
 - Button and heart icons: [Lucide](https://lucide.dev), ISC License (notice below).
 - Toolkit icons: [Simple Icons](https://simpleicons.org), CC0 1.0. Product names and marks belong to their owners.
+- `build.py` regenerates these files (optional; see its header).
 - Outlined type: [Inter](https://github.com/rsms/inter), SIL Open Font License 1.1.
 - QuantumMPV logo: from [QuantumMPV](https://github.com/SimplyFahimOfficial/QuantumMPV).
 - Fern Wallet wordmark: from [Fern Wallet](https://github.com/SimplyFahimOfficial/Fern-wallet).
