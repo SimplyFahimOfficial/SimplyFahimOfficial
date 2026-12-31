@@ -66,7 +66,7 @@ LETTERS = [  # (x offset, path), 120 units tall
     (407, 'M0 0H20L56 58L92 0H112V120H95V28L61 82H51L17 28V120H0Z')]
 for mode, c in THEMES.items():
     ring = orbit(400, 150, 362, 128)
-    letters = ''.join(f'<g transform="translate({140.5+x} 90)"><path class="l" style="animation-delay:{i*.09:.2f}s" fill="{c["fg"]}" d="{d}"/></g>' for i, (x, d) in enumerate(LETTERS))
+    letters = ''.join(f'<g transform="translate({140.5+x} 90)"><path class="l" fill-rule="evenodd" style="animation-delay:{i*.09:.2f}s" fill="{c["fg"]}" d="{d}"/></g>' for i, (x, d) in enumerate(LETTERS))
     bonds = ''.join(f'<rect class="b" x="377.5" y="{y}" width="56" height="9" fill="{c["acc"]}"/>' for y in (135, 156))
     body = (panel(800, 300, c['bg'], c['line'], c['acc'], c['glow'])
             + f'<g transform="rotate(-6 400 150)"><path class="r" d="{ring}" pathLength="1000" fill="none" stroke="{c["line"]}" stroke-width="1.5" stroke-dasharray="1000"/>'
@@ -135,8 +135,8 @@ for mode, bg, mute, stroke, bar, edge, glow in (
         points.append(f'{70+i*30} {346-h:.1f}')
     curve = 'M' + 'L'.join(points)
     band += f'<path d="{curve}" fill="none" stroke="{stroke}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' + electron('d', curve, stroke, 15, 1000)
-    css = (f'.g{{transform-box:fill-box;transform-origin:bottom;animation:g 1.1s {EASE} backwards}}@keyframes g{{from{{transform:scaleY(.2)}}}}'
-           + travel('d', 1000, 8).replace('to{stroke-dashoffset:-2000}', 'to{stroke-dashoffset:-2000}'))
+    css = (f'.g{{transform-box:fill-box;transform-origin:bottom;animation:g 1.1s {EASE} backwards}}@keyframes g{{from{{transform:scaleY(.6)}}}}'
+           + travel('d', 1000, 8))
     card(f'fern-wallet-{mode}.svg', 'Fern Wallet: offline money manager', bg, edge, stroke, glow, mute, lockup, 'Your money, on your phone', band, css)
 
 # --- toolkit: icon and label centred in each chip ---
