@@ -24,7 +24,6 @@
 
 <p>A video and music player for local files, network shares and your Jellyfin or Navidrome library, with HDR modes, Anime4K upscaling, dual subtitles and remappable gestures.</p>
 
-<p><sub>Built on libmpv · Based on <a href="https://github.com/Riteshp2001/mpvRx">mpvRx</a></sub></p>
 
 <br>
 
@@ -32,7 +31,6 @@
 
 <p>An offline money manager for accounts, credit cards, budgets and planned payments. No account, ads or analytics, and your data stays on your phone unless you export it.</p>
 
-<p><sub>Forked from <a href="https://github.com/Ivy-Apps/ivy-wallet">Ivy Wallet</a> by Ivy Apps and its contributors</sub></p>
 
 <h2>Toolkit</h2>
 
