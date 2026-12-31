@@ -38,7 +38,7 @@ A personal finance app for Android, forked from [Ivy Wallet](https://github.com/
 ## Toolkit
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/toolkit-dark.svg"><img src="profile/toolkit-light.svg" width="640" alt="Android, Kotlin, Jetpack Compose, Material Design, Gradle and Git"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/toolkit-dark.svg"><img src="profile/toolkit-light.svg" width="430" alt="Android, Kotlin, Jetpack Compose, Material Design, Gradle and Git"></picture>
 </div>
 
 ### AI-assisted development
