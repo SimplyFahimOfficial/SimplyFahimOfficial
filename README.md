@@ -19,12 +19,12 @@ Tracks accounts, credit cards, budgets and planned payments. It needs no account
 
 ## Toolkit
 
-<img src="profile/icon-kotlin.svg" width="16" height="16" alt="">&nbsp;Kotlin &nbsp;&nbsp;
-<img src="profile/icon-jetpackcompose.svg" width="16" height="16" alt="">&nbsp;Jetpack&nbsp;Compose &nbsp;&nbsp;
-<img src="profile/icon-materialdesign.svg" width="16" height="16" alt="">&nbsp;Material&nbsp;Design &nbsp;&nbsp;
-<img src="profile/icon-android.svg" width="16" height="16" alt="">&nbsp;Android &nbsp;&nbsp;
-<img src="profile/icon-gradle.svg" width="16" height="16" alt="">&nbsp;Gradle &nbsp;&nbsp;
-<img src="profile/icon-git.svg" width="16" height="16" alt="">&nbsp;Git
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/tool-kotlin-dark.svg"><img src="profile/tool-kotlin-light.svg" height="38" alt="Kotlin"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/tool-jetpackcompose-dark.svg"><img src="profile/tool-jetpackcompose-light.svg" height="38" alt="Jetpack Compose"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/tool-materialdesign-dark.svg"><img src="profile/tool-materialdesign-light.svg" height="38" alt="Material Design"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/tool-android-dark.svg"><img src="profile/tool-android-light.svg" height="38" alt="Android"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/tool-gradle-dark.svg"><img src="profile/tool-gradle-light.svg" height="38" alt="Gradle"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/tool-git-dark.svg"><img src="profile/tool-git-light.svg" height="38" alt="Git"></picture>
 
 ## AI-assisted development
 

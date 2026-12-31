@@ -44,7 +44,7 @@ def icon(path, x, y, size, fill=None, stroke=None):
 # Motion rule: only opacity and one-off line drawing. Nothing slides, so nothing can come apart.
 
 # --- header: serif wordmark beside the skeletal formula of caffeine (1,3,7-trimethylxanthine) ---
-U, CX, CY = 54, 605, 132
+U, CX, CY = 54, 645, 132
 ATOMS = dict(C6=(0, -1), C5=(.866, -.5), C4=(.866, .5), N3=(0, 1), C2=(-.866, .5), N1=(-.866, -.5),
              N7=(1.817, -.809), C8=(2.405, 0), N9=(1.817, .809), O6=(0, -2), O2=(-1.732, 1),
              M1=(-1.732, -1), M3=(0, 2), M7=(2.126, -1.76))
@@ -78,7 +78,7 @@ for mode, c in THEMES.items():
         x, y = point(name); letter = name[0]
         width = text(letter, 21, 0, 0, '#000', SANS[600])[1]
         labels += text(letter, 21, f'{x-width/2:.1f}', f'{y+7.6:.1f}', c['acc'] if letter == 'N' else c['ink'], SANS[600])[0]
-    name_svg, name_w = text('Fahim', 172, 4, 168, c['ink'], SERIF)
+    name_svg, name_w = text('Fahim', 156, 4, 168, c['ink'], SERIF)
     body = (name_svg + f'<rect x="10" y="204" width="72" height="5" rx="2.5" fill="{c["acc"]}"/>'
             + f'<circle class="p" cx="{point("N7")[0]:.1f}" cy="{point("N7")[1]:.1f}" r="19" fill="{c["acc"]}" opacity=".16"/>'
             + f'<g fill="none" stroke="{c["ink"]}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1">{drawing}</g>'
@@ -109,7 +109,7 @@ def banner(name, title, bg, edge, mute, accent, lockup, tagline, motif):
     body = (f'<clipPath id="c"><rect x="1" y="1" width="798" height="248" rx="24"/></clipPath>'
             f'<rect x="1" y="1" width="798" height="248" rx="24" fill="{bg}"/><g clip-path="url(#c)">{motif}</g>'
             f'<rect x="1" y="1" width="798" height="248" rx="24" fill="none" stroke="{edge}" stroke-width="1.5"/>{lockup}'
-            + text(tagline, 30, 44, 207, mute, SANS[500])[0]
+            + text(tagline, 34, 44, 209, mute, SANS[500])[0]
             + icon('lu/package/icons/arrow-up-right.svg', 730, 32, 40, stroke=accent))
     css = '.p{animation:p 5s ease-in-out infinite}@keyframes p{50%{opacity:.45}}'
     save(name, 800, 250, title, body, css)
@@ -134,9 +134,15 @@ for mode, bg, mute, leaf, edge in (('dark', '#072019', '#A9D9C9', '#5DEDA9', '#1
                                      for a, s, o in ((-62, .9, .12), (-31, 1.15, .2), (0, 1.35, .28), (31, 1.15, .2), (62, .9, .12))) + '</g>'
     banner(f'fern-wallet-{mode}.svg', 'Fern Wallet: offline money manager', bg, edge, mute, leaf, lockup, 'Offline money manager', motif)
 
-# --- toolkit: one small mid-violet icon per tool; the labels are real README text ---
-for slug in ('kotlin', 'jetpackcompose', 'materialdesign', 'android', 'gradle', 'git'):
-    save(f'icon-{slug}.svg', 24, 24, slug, icon(f'si/package/icons/{slug}.svg', 0, 0, 24, fill='#8B6FE0'))
+# --- toolkit: each icon and label is one image, so wrapping never separates them ---
+for slug, label in (('kotlin', 'Kotlin'), ('jetpackcompose', 'Jetpack Compose'), ('materialdesign', 'Material Design'),
+                    ('android', 'Android'), ('gradle', 'Gradle'), ('git', 'Git')):
+    for mode, c in THEMES.items():
+        tw = text(label, 15, 0, 0, c['ink'], SANS[500])[1]
+        w = round(tw + 42)
+        body = (f'<rect x=".75" y="3.75" width="{w-1.5}" height="30.5" rx="15.25" fill="none" stroke="{c["mute"]}" stroke-opacity=".45" stroke-width="1.5"/>'
+                + icon(f'si/package/icons/{slug}.svg', 12, 11, 16, fill=c['acc']) + text(label, 15, 33, 24.5, c['ink'], SANS[500])[0])
+        save(f'tool-{slug}-{mode}.svg', w, 38, label, body)
 
 # --- support: a flask on a bench line, bubbles rising inside it ---
 FLASK = 'M372 30V68L332 132Q326 144 340 144H460Q474 144 468 132L428 68V30'
