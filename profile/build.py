@@ -1,7 +1,7 @@
 """Regenerates the profile SVGs. Optional maintenance tool; nothing runs it automatically.
 
 Run from a scratch folder containing: QuantumMPV/ and Fern-wallet/ (clones), lu/ (lucide-static),
-si/ (simple-icons), Inter.ttf (google/fonts, variable). Needs: pip install fonttools pillow
+si/ (simple-icons), Inter.ttf and Newsreader.ttf (google/fonts, variable). Needs: pip install fonttools pillow
     python path/to/profile/build.py
 """
 import base64, io, math, pathlib, re
@@ -11,24 +11,24 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from PIL import Image
 
 OUT = pathlib.Path(__file__).parent
-VIOLET, SOFT = '#6A4DC4', '#B4A0F7'
-THEMES = dict(dark=dict(bg='#141417', fg='#ECE7DE', mute='#A5A0AD', line='#2D2C34', acc=SOFT, glow=.16),
-              light=dict(bg='#F8F5EF', fg='#1A1A1F', mute='#5B5763', line='#E0D9CC', acc=VIOLET, glow=.10))
-EASE = 'cubic-bezier(.2,.8,.2,1)'
+VIOLET = '#6A4DC4'
+THEMES = dict(dark=dict(ink='#ECE7DE', on='#151518', mute='#9C97A3', acc='#B4A0F7'),
+              light=dict(ink='#1A1A1F', on='#F6F2EA', mute='#5B5763', acc=VIOLET))
 
-fonts = {w: instantiateVariableFont(TTFont('Inter.ttf'), {'wght': w, 'opsz': 24}) for w in (500, 600, 700)}
+def load(file, wght, opsz):
+    return instantiateVariableFont(TTFont(file), {'wght': wght, 'opsz': opsz})
+SERIF = load('Newsreader.ttf', 500, 72)
+SANS = {w: load('Inter.ttf', w, 24) for w in (500, 600, 700)}
 
-def text(s, size, x, y, fill, w=600, anchor='start'):
-    f = fonts[w]; gs = f.getGlyphSet(); cmap = f.getBestCmap(); k = size / f['head'].unitsPerEm
+def text(s, size, x, y, fill, font):
+    gs = font.getGlyphSet(); cmap = font.getBestCmap(); k = size / font['head'].unitsPerEm
     pos, paths = 0, []
     for ch in s:
         g = cmap[ord(ch)]; pen = SVGPathPen(gs, lambda v: f'{v:.0f}'); gs[g].draw(pen)
         if pen.getCommands():
             paths.append(f'<path transform="translate({pos} 0)" d="{pen.getCommands()}"/>')
         pos += gs[g].width
-    width = pos * k
-    x -= {'start': 0, 'middle': width / 2, 'end': width}[anchor]
-    return f'<g fill="{fill}" transform="translate({x:.1f} {y}) scale({k:.5f} {-k:.5f})">{"".join(paths)}</g>', width
+    return f'<g fill="{fill}" transform="translate({x} {y}) scale({k:.5f} {-k:.5f})">{"".join(paths)}</g>', pos * k
 
 def save(name, w, h, title, body, css=''):
     if css:
@@ -41,125 +41,111 @@ def icon(path, x, y, size, fill=None, stroke=None):
     attr = f'fill="none" stroke="{stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' if stroke else f'fill="{fill}"'
     return f'<g transform="translate({x} {y}) scale({size/24:.4f})" {attr}>{" ".join(inner.split())}</g>'
 
-# Shared surface: rounded panel, one soft glow from the top, hairline border.
-def panel(w, h, bg, line, glow, strength):
-    return (f'<defs><radialGradient id="g" cx=".5" cy="0" r=".75"><stop offset="0" stop-color="{glow}" stop-opacity="{strength}"/>'
-            f'<stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient></defs>'
-            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="28" fill="{bg}"/>'
-            f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="28" fill="url(#g)" stroke="{line}" stroke-width="1.5"/>')
+# Motion rule: only opacity and one-off line drawing. Nothing slides, so nothing can come apart.
 
-def orbit(cx, cy, rx, ry):
-    return f'M{cx-rx} {cy}a{rx} {ry} 0 1 0 {2*rx} 0a{rx} {ry} 0 1 0 {-2*rx} 0'
+# --- header: serif wordmark beside the skeletal formula of caffeine (1,3,7-trimethylxanthine) ---
+U, CX, CY = 54, 605, 132
+ATOMS = dict(C6=(0, -1), C5=(.866, -.5), C4=(.866, .5), N3=(0, 1), C2=(-.866, .5), N1=(-.866, -.5),
+             N7=(1.817, -.809), C8=(2.405, 0), N9=(1.817, .809), O6=(0, -2), O2=(-1.732, 1),
+             M1=(-1.732, -1), M3=(0, 2), M7=(2.126, -1.76))
+BONDS = 'C6-C5 C5=C4 C4-N3 N3-C2 C2-N1 N1-C6 C5-N7 N7-C8 C8=N9 N9-C4 C6=O6 C2=O2 N1-M1 N3-M3 N7-M7'.split()
 
-# A zero-length dash travels along the path: an electron without JavaScript.
-def electron(cls, d, colour, size, rest):
-    return f'<path class="{cls}" d="{d}" pathLength="1000" fill="none" stroke="{colour}" stroke-width="{size}" stroke-linecap="round" stroke-dasharray="0.1 999.9" stroke-dashoffset="{-rest}"/>'
-def travel(cls, rest, seconds):
-    return f'.{cls}{{animation:{cls} {seconds}s linear infinite}}@keyframes {cls}{{from{{stroke-dashoffset:{-rest}}}to{{stroke-dashoffset:{-rest-1000}}}}}'
+def point(name):
+    x, y = ATOMS[name]
+    return CX + x * U, CY + y * U
 
-# --- header: flat-topped letters on one baseline, spaced by eye; H's crossbar is a double bond ---
-LETTERS = [  # (x offset, path), 120 units tall
-    (0, 'M0 0H68V17H17V52H58V69H17V120H0Z'),
-    (80, 'M0 120L51 0H71L122 120H103.5L91.6 92H30.4L18.5 120ZM61 20L84.8 76H37.2Z'),
-    (220, 'M0 0H17V120H0ZM73 0H90V120H73Z'),
-    (350, 'M0 0H17V120H0Z'),
-    (407, 'M0 0H20L56 58L92 0H112V120H95V28L61 82H51L17 28V120H0Z')]
+def bond(a, b, offset=0.0, inset=0.0):
+    (x1, y1), (x2, y2) = point(a), point(b)
+    length = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / length, (y2 - y1) / length
+    start = (13 if a[0] in 'NO' else 0) + inset; end = (13 if b[0] in 'NO' else 0) + inset
+    return (f'M{x1+ux*start-uy*offset:.1f} {y1+uy*start+ux*offset:.1f}'
+            f'L{x2-ux*end-uy*offset:.1f} {y2-uy*end+ux*offset:.1f}')
+
 for mode, c in THEMES.items():
-    ring = orbit(400, 150, 362, 128)
-    letters = ''.join(f'<g transform="translate({140.5+x} 90)"><path class="l" fill-rule="evenodd" style="animation-delay:{i*.09:.2f}s" fill="{c["fg"]}" d="{d}"/></g>' for i, (x, d) in enumerate(LETTERS))
-    bonds = ''.join(f'<rect class="b" x="377.5" y="{y}" width="56" height="9" fill="{c["acc"]}"/>' for y in (135, 156))
-    body = (panel(800, 300, c['bg'], c['line'], c['acc'], c['glow'])
-            + f'<g transform="rotate(-6 400 150)"><path class="r" d="{ring}" pathLength="1000" fill="none" stroke="{c["line"]}" stroke-width="1.5" stroke-dasharray="1000"/>'
-            + electron('e', ring, c['acc'], 13, 390) + electron('f', ring, c['mute'], 6, 890) + '</g>' + letters + bonds)
-    css = (f'.l{{animation:in .9s {EASE} backwards}}@keyframes in{{from{{opacity:.25;transform:translateY(14px)}}}}'
-           f'.b{{transform-box:fill-box;transform-origin:center;animation:b .7s {EASE} .6s backwards}}@keyframes b{{from{{transform:scaleX(0)}}}}'
-           f'.r{{animation:r 2s {EASE} backwards}}@keyframes r{{from{{stroke-dashoffset:1000}}}}'
-           + travel('e', 390, 16) + travel('f', 890, 16))
-    save(f'header-{mode}.svg', 800, 300, 'Fahim', body, css)
+    lines = []
+    for b in BONDS:
+        double = '=' in b
+        a, z = re.split('[-=]', b)
+        if double and z[0] == 'O':      # exocyclic C=O: two symmetric lines
+            lines += [bond(a, z, 4.5), bond(a, z, -4.5)]
+        elif double:                    # ring double bond: second line sits inside the ring
+            lines += [bond(a, z), bond(a, z, 9, 9)]
+        else:
+            lines.append(bond(a, z))
+    drawing = ''.join(f'<path class="d" style="animation-delay:{i*.05:.2f}s" d="{d}" pathLength="1"/>' for i, d in enumerate(lines))
+    labels = ''
+    for name in ('N1', 'N3', 'N7', 'N9', 'O6', 'O2'):
+        x, y = point(name); letter = name[0]
+        width = text(letter, 21, 0, 0, '#000', SANS[600])[1]
+        labels += text(letter, 21, f'{x-width/2:.1f}', f'{y+7.6:.1f}', c['acc'] if letter == 'N' else c['ink'], SANS[600])[0]
+    name_svg, name_w = text('Fahim', 172, 4, 168, c['ink'], SERIF)
+    body = (name_svg + f'<rect x="10" y="204" width="72" height="5" rx="2.5" fill="{c["acc"]}"/>'
+            + f'<circle class="p" cx="{point("N7")[0]:.1f}" cy="{point("N7")[1]:.1f}" r="19" fill="{c["acc"]}" opacity=".16"/>'
+            + f'<g fill="none" stroke="{c["ink"]}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1">{drawing}</g>'
+            + f'<g class="a">{labels}</g>')
+    css = ('.d{animation:d .7s ease-out backwards}@keyframes d{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}'
+           '.a{animation:a .6s ease-out .8s backwards}@keyframes a{from{opacity:0}}'
+           '.p{animation:p 4s ease-in-out infinite}@keyframes p{50%{opacity:.34}}')
+    save(f'header-{mode}.svg', 800, 260, 'Fahim, with the structural formula of caffeine', body, css)
 
-# --- buttons: equal width, centred content ---
-def button(name, label, glyph, bg, fg, border, shine=False):
-    _, tw = text(label, 17, 0, 0, fg)
-    x = (210 - (18 + 10 + tw)) / 2
-    body = f'<rect x="1" y="5" width="208" height="44" rx="22" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
-    css = ''
-    if shine:
-        body += ('<defs><clipPath id="c"><rect x="1" y="5" width="208" height="44" rx="22"/></clipPath>'
-                 '<linearGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-                 '<g clip-path="url(#c)"><rect class="s" x="-90" y="5" width="70" height="44" fill="url(#s)"/></g>')
-        css = '.s{animation:s 5s ease-in-out infinite}@keyframes s{0%,60%{transform:translateX(0)}100%{transform:translateX(320px)}}'
-    body += icon(f'lu/package/icons/{glyph}.svg', round(x, 1), 18, 18, stroke=fg) + text(label, 17, x + 28, 33, fg)[0]
-    save(name, 210, 54, label, body, css)
-button('button-portfolio.svg', 'Portfolio website', 'globe', VIOLET, '#FFFFFF', '#8B71DC', True)
-button('button-support.svg', 'Support my work', 'heart', VIOLET, '#FFFFFF', '#8B71DC', True)
+# --- buttons: pills; the primary one is solid ink, so it inverts with the theme ---
+def button(name, label, glyph, bg, fg, border):
+    tw = text(label, 17, 0, 0, fg, SANS[600])[1]
+    w = round(tw + 72)
+    body = (f'<rect x="1" y="5" width="{w-2}" height="44" rx="22" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
+            + icon(f'lu/package/icons/{glyph}.svg', 24, 18, 18, stroke=fg) + text(label, 17, 50, 33, fg, SANS[600])[0])
+    save(name, w, 54, label, body)
 for mode, c in THEMES.items():
-    button(f'button-contact-{mode}.svg', 'Contact me', 'mail', c['bg'], c['fg'], c['acc'])
+    button(f'button-portfolio-{mode}.svg', 'Portfolio website', 'arrow-up-right', c['ink'], c['on'], c['ink'])
+    button(f'button-contact-{mode}.svg', 'Contact me', 'mail', 'none', c['ink'], c['mute'])
+button('button-support.svg', 'Support my work', 'heart', VIOLET, '#FFFFFF', VIOLET)
 
-# --- project cards: one skeleton (128px icon, name, tagline, motion band) in each app's colours ---
+# --- project banners: one left-aligned skeleton, each app's own colours and motif ---
 def data_uri(img):
     buf = io.BytesIO(); img.quantize(128, method=Image.Quantize.FASTOCTREE).save(buf, 'PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
-def card(name, title, bg, line, accent, strength, mute, lockup, tagline, band, css):
-    beam = f'<rect class="m" x="1" y="1" width="798" height="398" rx="28" pathLength="1000" fill="none" stroke="{accent}" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 910" stroke-dashoffset="-80"/>'
-    body = panel(800, 400, bg, line, accent, strength) + lockup + text(tagline, 30, 400, 238, mute, 500, 'middle')[0] + band + beam
-    css += '.m{animation:m 9s linear infinite}@keyframes m{from{stroke-dashoffset:-80}to{stroke-dashoffset:-1080}}'
-    save(name, 800, 400, title, body, css)
+def banner(name, title, bg, edge, mute, accent, lockup, tagline, motif):
+    body = (f'<clipPath id="c"><rect x="1" y="1" width="798" height="248" rx="24"/></clipPath>'
+            f'<rect x="1" y="1" width="798" height="248" rx="24" fill="{bg}"/><g clip-path="url(#c)">{motif}</g>'
+            f'<rect x="1" y="1" width="798" height="248" rx="24" fill="none" stroke="{edge}" stroke-width="1.5"/>{lockup}'
+            + text(tagline, 30, 44, 207, mute, SANS[500])[0]
+            + icon('lu/package/icons/arrow-up-right.svg', 730, 32, 40, stroke=accent))
+    css = '.p{animation:p 5s ease-in-out infinite}@keyframes p{50%{opacity:.45}}'
+    save(name, 800, 250, title, body, css)
 
 logo = data_uri(Image.open('QuantumMPV/docs/quantummpv-logo-rounded.png').convert('RGBA').resize((256, 256), Image.LANCZOS))
-for mode, bg, fg, mute, track, violet, edge, glow in (
-        ('dark', '#0B0910', '#FFFFFF', '#B9B3C9', '#2C263C', '#8B4DF6', '#262033', .24),
-        ('light', '#FFFFFF', '#09070D', '#57506A', '#DDD6EC', '#6D22E6', '#E4DEF2', .09)):
-    _, nw = text('QuantumMPV', 62, 0, 0, fg, 700)
-    x = (800 - (128 + 28 + nw)) / 2
-    lockup = f'<image href="{logo}" x="{x:.0f}" y="56" width="128" height="128"/>' + text('QuantumMPV', 62, x + 156, 142, fg, 700)[0]
-    bars = ''
-    for i in range(57):  # a waveform that is also the seek bar
-        h = 14 + 46 * abs(math.sin(i * .37) * math.cos(i * .11 + .6))
-        bars += f'<rect class="w" style="animation-delay:{-(i % 9) * .21:.2f}s" x="{64+i*12}" y="{318-h/2:.1f}" width="5" height="{h:.1f}" rx="2.5" fill="{violet if i < 34 else track}"/>'
-    bars += f'<path d="M469 276V360" stroke="#FF5F05" stroke-width="3" stroke-linecap="round"/><circle cx="469" cy="276" r="7" fill="#FF5F05"/>'
-    css = '.w{transform-box:fill-box;transform-origin:center;animation:w 1.9s ease-in-out infinite}@keyframes w{50%{transform:scaleY(.55)}}'
-    card(f'quantummpv-{mode}.svg', 'QuantumMPV: video and music player', bg, edge, violet, glow, mute, lockup, 'Video and music, your way', bars, css)
+for mode, bg, fg, mute, violet, edge in (('dark', '#0C0A11', '#FFFFFF', '#B9B3C9', '#8B4DF6', '#2A2438'),
+                                         ('light', '#FAF8FF', '#09070D', '#57506A', '#6D22E6', '#E2DCF0')):
+    lockup = f'<image href="{logo}" x="44" y="40" width="112" height="112"/>' + text('QuantumMPV', 56, 180, 116, fg, SANS[700])[0]
+    rings = ''.join(f'<circle cx="760" cy="250" r="{r}" fill="none" stroke="{violet}" stroke-width="2" opacity="{o}"/>'
+                    for r, o in ((62, .5), (100, .32), (138, .2), (176, .11)))
+    motif = f'<g class="p">{rings}</g><circle cx="716" cy="206" r="11" fill="#FF5F05"/>'
+    banner(f'quantummpv-{mode}.svg', 'QuantumMPV: video and music player', bg, edge, mute, violet, lockup, 'Video and music player', motif)
 
-for mode, bg, mute, stroke, bar, edge, glow in (
-        ('dark', '#061C16', '#A9D9C9', '#5DEDA9', '#124B3A', '#124032', .20),
-        ('light', '#F6FCF9', '#2F5E50', '#0B6E54', '#CDEBDD', '#D3EBE0', .12)):
+LEAF = 'M0 0C30-34 30-84 0-118C-30-84-30-34 0 0Z'
+for mode, bg, mute, leaf, edge in (('dark', '#072019', '#A9D9C9', '#5DEDA9', '#15473A'),
+                                   ('light', '#F4FBF8', '#2F5E50', '#0B6E54', '#D0E9DF')):
     mark = Image.open(f'Fern-wallet/docs/branding/wordmark-{mode}.png').convert('RGBA')
-    mark = mark.crop(mark.getbbox())  # official lockup, scaled so its icon is 128px like the other card
-    mw = round(128 * mark.width / mark.height)
-    lockup = f'<image href="{data_uri(mark.resize((mw*2, 256), Image.LANCZOS))}" x="{(800-mw)/2:.0f}" y="56" width="{mw}" height="128"/>'
-    band, points = '', []
-    for i in range(23):
-        h = 18 + i * 1.9 + 9 * math.sin(i * .9)
-        band += f'<rect class="g" style="animation-delay:{i*.04:.2f}s" x="{64+i*30}" y="{360-h:.1f}" width="12" height="{h:.1f}" rx="4" fill="{bar}"/>'
-        points.append(f'{70+i*30} {346-h:.1f}')
-    curve = 'M' + 'L'.join(points)
-    band += f'<path d="{curve}" fill="none" stroke="{stroke}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' + electron('d', curve, stroke, 15, 1000)
-    css = (f'.g{{transform-box:fill-box;transform-origin:bottom;animation:g 1.1s {EASE} backwards}}@keyframes g{{from{{transform:scaleY(.6)}}}}'
-           + travel('d', 1000, 8))
-    card(f'fern-wallet-{mode}.svg', 'Fern Wallet: offline money manager', bg, edge, stroke, glow, mute, lockup, 'Your money, on your phone', band, css)
+    mark = mark.crop(mark.getbbox())
+    mw = round(112 * mark.width / mark.height)
+    lockup = f'<image href="{data_uri(mark.resize((mw*2, 224), Image.LANCZOS))}" x="44" y="40" width="{mw}" height="112"/>'
+    motif = '<g class="p">' + ''.join(f'<path transform="translate(716 268) rotate({a}) scale({s})" d="{LEAF}" fill="{leaf}" opacity="{o}"/>'
+                                     for a, s, o in ((-62, .9, .12), (-31, 1.15, .2), (0, 1.35, .28), (31, 1.15, .2), (62, .9, .12))) + '</g>'
+    banner(f'fern-wallet-{mode}.svg', 'Fern Wallet: offline money manager', bg, edge, mute, leaf, lockup, 'Offline money manager', motif)
 
-# --- toolkit: icon and label centred in each chip ---
-tools = [('android', 'Android'), ('kotlin', 'Kotlin'), ('jetpackcompose', 'Jetpack Compose'),
-         ('materialdesign', 'Material Design'), ('gradle', 'Gradle'), ('git', 'Git')]
-for mode, c in THEMES.items():
-    body = ''
-    for i, (slug, label) in enumerate(tools):
-        x, y = (i % 2) * 218, (i // 2) * 62
-        _, tw = text(label, 18, 0, 0, c['fg'], 500)
-        left = x + (212 - (20 + 10 + tw)) / 2
-        body += (f'<rect x="{x+1}" y="{y+1}" width="210" height="50" rx="25" fill="{c["bg"]}" stroke="{c["line"]}" stroke-width="1.5"/>'
-                 + icon(f'si/package/icons/{slug}.svg', round(left, 1), y + 16, 20, fill=c['acc'])
-                 + text(label, 18, left + 30, y + 33, c['fg'], 500)[0])
-    save(f'toolkit-{mode}.svg', 430, 176, 'Android, Kotlin, Jetpack Compose, Material Design, Gradle and Git', body)
+# --- toolkit: one small mid-violet icon per tool; the labels are real README text ---
+for slug in ('kotlin', 'jetpackcompose', 'materialdesign', 'android', 'gradle', 'git'):
+    save(f'icon-{slug}.svg', 24, 24, slug, icon(f'si/package/icons/{slug}.svg', 0, 0, 24, fill='#8B6FE0'))
 
-# --- support: a heart held in two orbits ---
+# --- support: a flask on a bench line, bubbles rising inside it ---
+FLASK = 'M372 30V68L332 132Q326 144 340 144H460Q474 144 468 132L428 68V30'
 for mode, c in THEMES.items():
-    ring = orbit(400, 110, 170, 50)
-    body = panel(800, 220, c['bg'], c['line'], c['acc'], c['glow'])
-    css = f'.h{{transform-box:fill-box;transform-origin:center;animation:h 3s ease-in-out infinite}}@keyframes h{{50%{{transform:scale(1.1)}}}}'
-    for cls, angle, rest in (('e', -25, 80), ('f', 25, 580)):
-        body += f'<g transform="rotate({angle} 400 110)"><path d="{ring}" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>{electron(cls, ring, c["acc"], 12, rest)}</g>'
-        css += travel(cls, rest, 12)
-    body += f'<g class="h">{icon("lu/package/icons/heart.svg", 370, 80, 60, stroke=c["acc"])}</g>'
-    save(f'support-{mode}.svg', 800, 220, 'A heart circled by two electron orbits', body, css)
+    body = (f'<clipPath id="c"><path d="{FLASK}Z"/></clipPath>'
+            f'<path d="M4 145H796" stroke="{c["mute"]}" stroke-width="1.5" opacity=".45"/>'
+            f'<g clip-path="url(#c)"><path d="M300 102Q350 92 400 102T500 102V150H300Z" fill="{c["acc"]}" opacity=".35"/>'
+            + ''.join(f'<circle class="b" style="animation-delay:{d}s" cx="{x}" cy="{y}" r="{r}" fill="{c["acc"]}"/>'
+                      for x, y, r, d in ((378, 126, 5, 0), (405, 118, 3.5, -1.1), (424, 130, 4, -2.2), (394, 80, 4, -.6), (408, 56, 3, -1.7)))
+            + f'</g><path d="{FLASK}M362 30H438" fill="none" stroke="{c["ink"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    css = '.b{animation:b 3.2s ease-in-out infinite}@keyframes b{0%,100%{opacity:.15}50%{opacity:1}}'
+    save(f'support-{mode}.svg', 800, 160, 'A laboratory flask', body, css)
