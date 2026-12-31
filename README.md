@@ -1,27 +1,58 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="profile/fahim-dark.svg">
-    <img src="profile/fahim-light.svg" width="640" alt="Fahim">
-  </picture>
 
-  <p><strong>Independent Android developer · Chemistry student</strong></p>
-  <p>I build open-source Android apps with Kotlin and Jetpack Compose.<br>
-  I care about privacy, thoughtful interfaces and what works on a small screen.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/header-dark.svg"><img src="profile/header-light.svg" width="100%" alt="Fahim"></picture>
 
-  <a href="https://simplyfahim.pages.dev/contactme/"><img src="profile/contact.svg" width="128" alt="Contact me"></a>
-  <a href="https://simplyfahim.pages.dev/pay-options/"><img src="profile/support.svg" width="128" alt="Support my work"></a>
+**Independent Android developer · Chemistry student**
+
+I build and maintain open-source Android apps with Kotlin and Jetpack Compose.<br>
+I care about interfaces that feel considered, privacy, and software that is useful every day.<br>
+Away from code, it's science, technology, philosophy and cinema.
+
+<a href="https://simplyfahim.pages.dev/"><img src="profile/button-portfolio.svg" height="52" alt="Portfolio website"></a>&nbsp;
+<a href="https://simplyfahim.pages.dev/contactme/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/button-contact-dark.svg"><img src="profile/button-contact-light.svg" height="52" alt="Contact me"></picture></a>
+
 </div>
 
 ## Projects
 
-<h3><a href="https://github.com/SimplyFahimOfficial/QuantumMPV"><img src="https://raw.githubusercontent.com/SimplyFahimOfficial/QuantumMPV/master/docs/quantummpv-logo-rounded.png" width="32" height="32" align="absmiddle" alt=""> QuantumMPV</a></h3>
+<div align="center">
+<a href="https://github.com/SimplyFahimOfficial/QuantumMPV"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/quantummpv-dark.svg"><img src="profile/quantummpv-light.svg" width="100%" alt="QuantumMPV, a video and music player. Open the repository"></picture></a>
+</div>
 
-A video and music player built on libmpv. Watch HDR video, fine-tune playback with shaders or listen to your local music library.
+An Android media player built on libmpv and based on [mpvRx](https://github.com/Riteshp2001/mpvRx).
 
-<h3><a href="https://github.com/SimplyFahimOfficial/Fern-wallet"><img src="https://raw.githubusercontent.com/SimplyFahimOfficial/Fern-wallet/main/docs/branding/icon-default.png" width="32" height="32" align="absmiddle" alt=""> Fern Wallet</a></h3>
+- HDR playback, GLSL shaders and Anime4K upscaling
+- Configurable gestures and player controls, with dual subtitles
+- A local music library, plus Jellyfin, Navidrome, SMB, FTP and WebDAV
 
-Track spending, manage credit cards and plan budgets on your phone. Your financial data stays on your device, and you don’t need an account.
+<div align="center">
+<a href="https://github.com/SimplyFahimOfficial/Fern-wallet"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/fern-wallet-dark.svg"><img src="profile/fern-wallet-light.svg" width="100%" alt="Fern Wallet, an offline money manager. Open the repository"></picture></a>
+</div>
+
+A personal finance app for Android, forked from [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet) by Ivy Apps and its contributors.
+
+- Accounts, budgets, credit cards, loans, planned payments and reports
+- No account, ads or analytics. Your financial data stays on your device unless you export it
+- Works offline, with home-screen widgets, app lock and optional encrypted backups
+
+## Toolkit
+
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/toolkit-dark.svg"><img src="profile/toolkit-light.svg" width="430" alt="Android, Kotlin, Jetpack Compose, Material Design, Gradle and Git"></picture>
+</div>
 
 ### AI-assisted development
 
-I use AI tools to write and review code, debug issues, explore interface designs and draft documentation. I decide what goes into my projects and take responsibility for what I release.
+I use AI tools throughout my development workflow, including planning, coding, debugging, design, documentation and code review. I determine project direction, make the final decisions and take responsibility for what I release.
+
+## Support
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/support-dark.svg"><img src="profile/support-light.svg" width="100%" alt=""></picture>
+
+My apps are free and open source. If one is useful to you, your support helps me keep maintaining these independent projects.
+
+<a href="https://simplyfahim.pages.dev/pay-options/"><img src="profile/button-support.svg" height="52" alt="Support my work"></a>
+
+</div>
