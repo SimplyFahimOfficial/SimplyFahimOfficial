@@ -112,21 +112,26 @@ def data_uri(img):
     buf = io.BytesIO(); img.quantize(128, method=Image.Quantize.FASTOCTREE).save(buf, 'PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
-def card(name, title, bg, line, accent, strength, mute, lockup, tagline, art, css):
-    body = panel(800, 240, bg, line, accent, strength) + f'<clipPath id="c"><rect x="2" y="2" width="796" height="236" rx="27"/></clipPath><g clip-path="url(#c)">{art}</g>' + lockup + text(tagline, 30, 400, 202, mute, 500, 'middle')[0]
+def card(name, title, bg, line, accent, strength, mute, lockup, tagline, art, css, base=202):
+    body = panel(800, 240, bg, line, accent, strength) + f'<clipPath id="c"><rect x="2" y="2" width="796" height="236" rx="27"/></clipPath><g clip-path="url(#c)">{art}</g>' + lockup + text(tagline, 30, 400, base, mute, 500, 'middle')[0]
     save(name, 800, 240, title, body, css)
 
 logo = data_uri(Image.open('QuantumMPV/docs/quantummpv-logo-rounded.png').convert('RGBA').resize((256, 256), Image.LANCZOS))
 for bg, fg, mute, track, violet, edge, glow in [('#07050B', '#F4F1FA', '#958DA8', '#201B2D', '#7438E0', '#221D30', '#7438E0')]:
     _, nw = text('QuantumMPV', 62, 0, 0, fg, 700)
     x = (800 - (128 + 28 + nw)) / 2
-    lockup = f'<image href="{logo}" x="{x:.0f}" y="30" width="128" height="128"/>' + text('QuantumMPV', 62, x + 156, 116, fg, 700)[0]
+    lockup = f'<image href="{logo}" x="{x:.0f}" y="22" width="128" height="128"/>' + text('QuantumMPV', 62, x + 156, 108, fg, 700)[0]
     # arcs echoing the logo's ring, one set on each side
     art = ''.join(f'<circle class="o" style="animation-delay:{-i*.8:.1f}s" cx="{cx}" cy="120" r="{r}" fill="none" stroke="{violet}" stroke-width="2" opacity="{o}"/>'
                   for cx in (-20, 820) for i, (r, o) in enumerate(((60, .55), (94, .32), (128, .18))))
-    art += '<circle cx="736" cy="52" r="8" fill="#FF5F05"/>'
-    css = '.o{animation:o 4.8s ease-in-out infinite}@keyframes o{50%{opacity:.08}}'
-    card(f'quantummpv.svg', 'QuantumMPV: video and music player', bg, edge, violet, .17, mute, lockup, 'Video and music player', art, css)
+    # progress bar: the played line and the dot share one timing, so they stay joined
+    art += (f'<rect x="80" y="211" width="640" height="6" rx="3" fill="{track}"/>'
+            f'<rect class="f" x="80" y="211" width="640" height="6" rx="3" fill="{violet}"/>'
+            '<circle class="k" cx="80" cy="214" r="10" fill="#FF5F05"/>')
+    css = ('.o{animation:o 4.8s ease-in-out infinite}@keyframes o{50%{opacity:.08}}'
+           '.f{transform-box:fill-box;transform-origin:left;transform:scaleX(.6);animation:f 8s linear infinite}@keyframes f{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
+           '.k{transform:translateX(384px);animation:k 8s linear infinite}@keyframes k{from{transform:translateX(0)}to{transform:translateX(640px)}}')
+    card(f'quantummpv.svg', 'QuantumMPV: video and music player', bg, edge, violet, .17, mute, lockup, 'Video and music player', art, css, 182)
 
 for mode, bg, mute, stroke, bar, edge, glow in [('dark', '#030D0A', '#86AEA1', '#45D897', '#0C2E23', '#10291F', .14)]:
     mark = Image.open(f'Fern-wallet/docs/branding/wordmark-{mode}.png').convert('RGBA')
