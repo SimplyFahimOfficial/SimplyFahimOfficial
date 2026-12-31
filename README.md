@@ -36,7 +36,7 @@ with care for privacy, interface details and everyday usefulness.</p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/support-dark.svg"><img src="profile/support-light.svg" width="720" alt=""></picture>
 
-<p>My apps are free and open source. If one is useful to you,your support helps me keep maintaining these independent projects.</p>
+<p>My apps are free and open source. If one is useful to you, your support helps me keep maintaining these independent projects.</p>
 
 <a href="https://simplyfahim.pages.dev/pay-options/"><img src="profile/button-support.svg" height="54" alt="Support my work"></a>
 
