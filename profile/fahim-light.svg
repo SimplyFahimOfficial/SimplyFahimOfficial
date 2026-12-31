@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="210" viewBox="0 0 920 210">
+  <title>Fahim</title>
+  <rect width="920" height="210" rx="26" fill="#F6F2EA"/>
+  <g transform="translate(76 55)" fill="#1A1A1F">
+    <path d="M0 0H78L80 26H76Q72 6 55 6H32V47H49Q62 47 62 33H66V68H62Q62 53 49 53H32V86Q32 96 49 96V100H0V96Q14 96 14 86V14Q14 4 0 4Z"/>
+    <path transform="translate(91)" fill-rule="evenodd" d="M0 100V96Q10 96 16 82L50 -2H56L93 86Q97 96 107 96V100H61V96Q77 96 73 86L66 69H29L23 85Q18 96 35 96V100ZM31 63H64L47 22Z"/>
+    <path transform="translate(216)" d="M0 0H46V4Q32 4 32 14V46H80V14Q80 4 66 4V0H112V4Q98 4 98 14V86Q98 96 112 96V100H66V96Q80 96 80 86V53H32V86Q32 96 46 96V100H0V96Q14 96 14 86V14Q14 4 0 4Z"/>
+    <path transform="translate(350)" d="M0 0H48V4Q33 4 33 14V86Q33 96 48 96V100H0V96Q15 96 15 86V14Q15 4 0 4Z"/>
+    <path transform="translate(422)" d="M0 0H33L68 76L101 0H132V4Q118 4 118 14V86Q118 96 132 96V100H86V96Q100 96 100 86V19L64 101H60L23 20V82Q23 96 39 96V100H0V96Q16 96 16 82V14Q16 4 0 4Z"/>
+  </g>
+  <g transform="translate(774 105)" fill="#1A1A1F">
+    <path d="M0 -68L59 -34V34L0 68L-59 34V-34Z" fill="none" stroke="#1A1A1F" stroke-width="3"/>
+    <circle cy="-68" r="7"/><circle cx="59" cy="-34" r="13" fill="#6A4DC4"/>
+    <circle cx="59" cy="34" r="7"/><circle cy="68" r="7"/>
+    <circle cx="-59" cy="34" r="7"/><circle cx="-59" cy="-34" r="7"/>
+  </g>
+</svg>
