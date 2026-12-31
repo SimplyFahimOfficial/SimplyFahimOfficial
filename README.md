@@ -11,8 +11,6 @@
 <a href="https://simplyfahim.pages.dev/"><img src="profile/button-portfolio.svg" height="54" alt="Portfolio website"></a>
 <a href="https://simplyfahim.pages.dev/contactme/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/button-contact-dark.svg"><img src="profile/button-contact-light.svg" height="54" alt="Contact me"></picture></a>
 
-<br><br>
-
 <a href="https://www.instagram.com/simplyfahimofficial/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/social-instagram-dark.svg"><img src="profile/social-instagram-light.svg" height="44" alt="Instagram"></picture></a>
 <a href="https://t.me/simplyfahim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/social-telegram-dark.svg"><img src="profile/social-telegram-light.svg" height="44" alt="Telegram"></picture></a>
 <a href="mailto:SimplyFahim@tuta.io"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/social-tuta-dark.svg"><img src="profile/social-tuta-light.svg" height="44" alt="Email me at Tuta Mail"></picture></a>
