@@ -1,58 +1,47 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/header-dark.svg"><img src="profile/header-light.svg" width="100%" alt="Fahim"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/header-dark.svg"><img src="profile/header-light.svg" width="720" alt="Fahim"></picture>
 
-**Independent Android developer · Chemistry student**
+<p><strong>Independent&nbsp;Android&nbsp;developer</strong> · <strong>Chemistry&nbsp;student</strong></p>
 
-I build and maintain open-source Android apps with Kotlin and Jetpack Compose.<br>
-I care about interfaces that feel considered, privacy, and software that is useful every day.<br>
-Away from code, it's science, technology, philosophy and cinema.
+<p>I make open-source Android apps with Kotlin and Jetpack Compose,
+with care for privacy, interface details and everyday usefulness.</p>
 
-<a href="https://simplyfahim.pages.dev/"><img src="profile/button-portfolio.svg" height="52" alt="Portfolio website"></a>&nbsp;
-<a href="https://simplyfahim.pages.dev/contactme/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/button-contact-dark.svg"><img src="profile/button-contact-light.svg" height="52" alt="Contact me"></picture></a>
+<p>Away from code: science, technology, philosophy and cinema.</p>
 
-</div>
+<a href="https://simplyfahim.pages.dev/"><img src="profile/button-portfolio.svg" height="54" alt="Portfolio website"></a>
+<a href="https://simplyfahim.pages.dev/contactme/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/button-contact-dark.svg"><img src="profile/button-contact-light.svg" height="54" alt="Contact me"></picture></a>
 
-## Projects
+<h2>Projects</h2>
 
-<div align="center">
-<a href="https://github.com/SimplyFahimOfficial/QuantumMPV"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/quantummpv-dark.svg"><img src="profile/quantummpv-light.svg" width="100%" alt="QuantumMPV, a video and music player. Open the repository"></picture></a>
-</div>
+<a href="https://github.com/SimplyFahimOfficial/QuantumMPV"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/quantummpv-dark.svg"><img src="profile/quantummpv-light.svg" width="720" alt="QuantumMPV, a video and music player. Open the repository"></picture></a>
 
-An Android media player built on libmpv and based on [mpvRx](https://github.com/Riteshp2001/mpvRx).
+<p>A video and music player for local files, network shares and your Jellyfin or Navidrome library, with HDR modes, Anime4K upscaling, dual subtitles and remappable gestures.</p>
 
-- HDR playback, GLSL shaders and Anime4K upscaling
-- Configurable gestures and player controls, with dual subtitles
-- A local music library, plus Jellyfin, Navidrome, SMB, FTP and WebDAV
+<p><sub>Built on libmpv · Based on <a href="https://github.com/Riteshp2001/mpvRx">mpvRx</a></sub></p>
 
-<div align="center">
-<a href="https://github.com/SimplyFahimOfficial/Fern-wallet"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/fern-wallet-dark.svg"><img src="profile/fern-wallet-light.svg" width="100%" alt="Fern Wallet, an offline money manager. Open the repository"></picture></a>
-</div>
+<br>
 
-A personal finance app for Android, forked from [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet) by Ivy Apps and its contributors.
+<a href="https://github.com/SimplyFahimOfficial/Fern-wallet"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/fern-wallet-dark.svg"><img src="profile/fern-wallet-light.svg" width="720" alt="Fern Wallet, an offline money manager. Open the repository"></picture></a>
 
-- Accounts, budgets, credit cards, loans, planned payments and reports
-- No account, ads or analytics. Your financial data stays on your device unless you export it
-- Works offline, with home-screen widgets, app lock and optional encrypted backups
+<p>An offline money manager for accounts, credit cards, budgets and planned payments. No account, ads or analytics, and your data stays on your phone unless you export it.</p>
 
-## Toolkit
+<p><sub>Forked from <a href="https://github.com/Ivy-Apps/ivy-wallet">Ivy Wallet</a> by Ivy Apps and its contributors</sub></p>
 
-<div align="center">
+<h2>Toolkit</h2>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/toolkit-dark.svg"><img src="profile/toolkit-light.svg" width="430" alt="Android, Kotlin, Jetpack Compose, Material Design, Gradle and Git"></picture>
-</div>
 
-### AI-assisted development
+<h2>Support</h2>
 
-I use AI tools throughout my development workflow, including planning, coding, debugging, design, documentation and code review. I determine project direction, make the final decisions and take responsibility for what I release.
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/support-dark.svg"><img src="profile/support-light.svg" width="720" alt=""></picture>
 
-## Support
+<p>My apps are free and open source. If one is useful to you, your support helps me keep maintaining these independent projects.</p>
 
-<div align="center">
+<a href="https://simplyfahim.pages.dev/pay-options/"><img src="profile/button-support.svg" height="54" alt="Support my work"></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/support-dark.svg"><img src="profile/support-light.svg" width="100%" alt=""></picture>
+<h3>AI-assisted development</h3>
 
-My apps are free and open source. If one is useful to you, your support helps me keep maintaining these independent projects.
-
-<a href="https://simplyfahim.pages.dev/pay-options/"><img src="profile/button-support.svg" height="52" alt="Support my work"></a>
+<p>I use AI tools throughout my development workflow, including planning, coding, debugging, design, documentation and code review. I determine project direction, make the final decisions and take responsibility for what I release.</p>
 
 </div>
